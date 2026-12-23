@@ -37,13 +37,13 @@ Despite these simple rules, the ant produces remarkably complex behaviour. After
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/Kaushik-Daksh/Langtons-Ant.git
+   git clone https://github.com/Kaushik-Daksh/Langton-s_ant.git
    ```
 
 2. Navigate into the project directory:
 
    ```bash
-   cd Langtons-Ant
+   cd Langton-s_ant
    ```
 
 3. Run the simulation:
