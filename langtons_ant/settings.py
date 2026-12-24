@@ -1,3 +1,4 @@
+
 """Application settings and constants."""
 
 WINDOW = (960, 720)
@@ -14,7 +15,13 @@ ANT_COLOR = "red"
 INITIAL_CELL_SIZE = 12
 MIN_CELL_SIZE = 2
 MAX_CELL_SIZE = 48
+
 INITIAL_SPEED = 4
 MAX_SPEED = 1024
 MIN_SPEED = 1
+
+# Camera settings
+LOOKAHEAD_CELLS = 3.0
+FOLLOW_RESPONSE = 7.0
+
 FPS = 60
