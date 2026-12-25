@@ -1,4 +1,3 @@
-
 """Application settings and constants."""
 
 WINDOW = (960, 720)
@@ -20,8 +19,13 @@ INITIAL_SPEED = 4
 MAX_SPEED = 1024
 MIN_SPEED = 1
 
-# Camera settings
-LOOKAHEAD_CELLS = 3.0
-FOLLOW_RESPONSE = 7.0
+# Camera smoothing time constants, in seconds.
+# Larger values produce smoother movement but increase camera lag.
+TARGET_SMOOTHING = 0.5
+CAMERA_SMOOTHING = 0.3
+
+# Predictive lead applied to the gap between the two smoothed positions.
+# Set to 0 to disable prediction entirely.
+FOLLOW_LEAD = 1.6
 
 FPS = 60

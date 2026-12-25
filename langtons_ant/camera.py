@@ -1,9 +1,15 @@
-
 """Camera position, panning, zooming, and smooth follow behavior."""
 
 import math
 
-from .settings import INITIAL_CELL_SIZE, MAX_CELL_SIZE, MIN_CELL_SIZE
+from .settings import (
+    CAMERA_SMOOTHING,
+    FOLLOW_LEAD,
+    INITIAL_CELL_SIZE,
+    MAX_CELL_SIZE,
+    MIN_CELL_SIZE,
+    TARGET_SMOOTHING,
+)
 
 
 class Camera:
@@ -12,101 +18,54 @@ class Camera:
         self.y = 0.5
         self.cell_size = INITIAL_CELL_SIZE
 
-        self.previous_ant_position = None
-        self.direction_x = 0.0
-        self.direction_y = 0.0
+        self.target_smoothing = TARGET_SMOOTHING
+        self.camera_smoothing = CAMERA_SMOOTHING
+        self.follow_lead = FOLLOW_LEAD
 
-        self.lookahead = 1.5
-        self.follow_response = 7.5
-        self.direction_response = 2.0
+        self.reset_follow()
 
-        # Ant stays within 70% of the screen's width and height.
-        self.safe_area_ratio = 0.35
+    def reset_follow(self):
+        """Clear the smoothed positions used by follow mode."""
+        self.target = None
+        self.trend = None
 
     def center_on_ant(self, ant):
-        """Instantly center the camera on the ant."""
+        """Instantly center the camera on the ant and reset follow state."""
         self.x = ant.x + 0.5
         self.y = ant.y + 0.5
+        self.reset_follow()
 
-        self.previous_ant_position = (ant.x, ant.y)
-        self.direction_x = 0.0
-        self.direction_y = 0.0
+    def follow_ant(self, ant, delta_time):
+        """Ease the camera after a smoothed copy of the ant's position."""
+        ant_x, ant_y = ant.x + 0.5, ant.y + 0.5
 
-    def follow_ant(self, ant, delta_time, screen_size):
-        """Smoothly follow the ant while keeping it inside a safe screen area."""
+        # Start from the current view, so turning follow on never jumps.
+        if self.target is None or self.trend is None:
+            self.target = (self.x, self.y)
+            self.trend = (self.x, self.y)
 
-        if ant.wrap:
-            self.center_on_ant(ant)
-            return
+        # Smooth the ant's position twice to filter out its wiggling.
+        a = 1.0 - math.exp(-delta_time / self.target_smoothing)
+        tx = self.target[0] + (ant_x - self.target[0]) * a
+        ty = self.target[1] + (ant_y - self.target[1]) * a
+        self.target = (tx, ty)
 
-        if self.previous_ant_position is None:
-            self.previous_ant_position = (ant.x, ant.y)
+        sx = self.trend[0] + (tx - self.trend[0]) * a
+        sy = self.trend[1] + (ty - self.trend[1]) * a
+        self.trend = (sx, sy)
 
-        previous_x, previous_y = self.previous_ant_position
+        # The gap between the two shows which way the ant is travelling.
+        # Aim ahead by that much to compensate for smoothing lag.
+        # Disable prediction in wrap mode, where edge crossings look like
+        # unusually large movements.
+        lead = 0.0 if ant.wrap else self.follow_lead
+        goal_x = tx + (tx - sx) * lead
+        goal_y = ty + (ty - sy) * lead
 
-        dx = ant.x - previous_x
-        dy = ant.y - previous_y
-
-        self.previous_ant_position = (ant.x, ant.y)
-
-        distance = math.hypot(dx, dy)
-
-        if distance > 0:
-            target_dx = dx / distance
-            target_dy = dy / distance
-
-            alpha = 1.0 - math.exp(
-                -self.direction_response * delta_time
-            )
-
-            self.direction_x += (target_dx - self.direction_x) * alpha
-            self.direction_y += (target_dy - self.direction_y) * alpha
-
-        direction_length = math.hypot(
-            self.direction_x,
-            self.direction_y,
-        )
-
-        if direction_length > 0.001:
-            direction_x = self.direction_x / direction_length
-            direction_y = self.direction_y / direction_length
-        else:
-            direction_x = 0.0
-            direction_y = 0.0
-
-        target_x = ant.x + 0.5 + direction_x * self.lookahead
-        target_y = ant.y + 0.5 + direction_y * self.lookahead
-
-        alpha = 1.0 - math.exp(
-            -self.follow_response * delta_time
-        )
-
-        self.x += (target_x - self.x) * alpha
-        self.y += (target_y - self.y) * alpha
-
-        # Safety boundary: correct the camera if the ant gets too close
-        # to the edge of the visible screen.
-        screen_width, screen_height = screen_size
-
-        safe_x = (
-            screen_width / (2 * self.cell_size)
-        ) * self.safe_area_ratio
-
-        safe_y = (
-            screen_height / (2 * self.cell_size)
-        ) * self.safe_area_ratio
-
-        ant_center_x = ant.x + 0.5
-        ant_center_y = ant.y + 0.5
-
-        offset_x = ant_center_x - self.x
-        offset_y = ant_center_y - self.y
-
-        if abs(offset_x) > safe_x:
-            self.x = ant_center_x - math.copysign(safe_x, offset_x)
-
-        if abs(offset_y) > safe_y:
-            self.y = ant_center_y - math.copysign(safe_y, offset_y)
+        # Ease the camera, so it starts and stops gently.
+        b = 1.0 - math.exp(-delta_time / self.camera_smoothing)
+        self.x += (goal_x - self.x) * b
+        self.y += (goal_y - self.y) * b
 
     def pan(self, dx_pixels, dy_pixels):
         self.x -= dx_pixels / self.cell_size

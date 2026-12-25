@@ -5,6 +5,7 @@ import pygame
 
 from .settings import (
     ANT_COLOR,
+    BACKGROUND,
     BLACK_CELL,
     GRID_COLOR,
     OUTSIDE_WALLS,
@@ -29,10 +30,10 @@ class Renderer:
         if ant.wrap:
             screen.fill(OUTSIDE_WALLS)
             area = pygame.Rect(ox, oy, WRAP_SIZE[0] * size, WRAP_SIZE[1] * size)
-            screen.fill("white", area)
+            screen.fill(BACKGROUND, area)
         else:
             area = screen_rect
-            screen.fill("white")
+            screen.fill(BACKGROUND)
 
         for x, y in ant.black:
             rect = cell_rect(x, y)

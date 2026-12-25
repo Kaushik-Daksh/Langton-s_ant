@@ -1,4 +1,3 @@
-
 """Pygame application loop and input handling."""
 
 import pygame
@@ -96,11 +95,9 @@ class LangtonsAntApp:
                     self.ant.forward()
 
             if self.follow:
-                self.camera.follow_ant(
-                    self.ant,
-                    delta_time,
-                    self.screen.get_size(),
-                )
+                self.camera.follow_ant(self.ant, delta_time)
+            else:
+                self.camera.reset_follow()
 
             self.renderer.draw(
                 self.screen,
