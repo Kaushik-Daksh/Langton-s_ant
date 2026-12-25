@@ -1,90 +1,78 @@
-# Langton's Ant
+# Langton's Ant — Pygame
 
-A Python implementation of **Langton's Ant**, a cellular automaton that demonstrates how simple rules can produce surprisingly complex patterns.
+A modular Python implementation of Langton's Ant using Pygame.
 
-Built using Python and Tkinter, this project provides a real-time graphical simulation with controls for pausing, stepping through iterations, adjusting simulation speed, and resetting the ant.
+## Requirements
 
-## About Langton's Ant
+- Python 3.9+
+- Pygame
 
-Langton's Ant is a two-dimensional cellular automaton consisting of an ant moving across a grid of black and white cells.
+## Installation
 
-The ant follows two simple rules:
+Clone the repository and navigate to its directory.
 
-- **White cell:** Turn 90° right, flip the cell to black, and move forward.
-- **Black cell:** Turn 90° left, flip the cell to white, and move forward.
+Install the dependencies:
 
-Despite these simple rules, the ant produces remarkably complex behaviour. After an initial period of seemingly chaotic movement, it eventually develops a repeating structure known as the **highway**.
+```bash
+pip install -r requirements.txt
+```
 
-## Features
+## Running the Simulation
 
-- Real-time graphical simulation using Tkinter.
-- Automatic simulation with adjustable speed.
-- Pause and resume functionality.
-- Single-step execution for examining individual iterations.
-- Reset functionality.
-- Efficient rendering that updates only the cell visited by the ant.
-- Toroidal grid with edge wrapping.
+Run the following command from the project directory:
 
-## Getting Started
+```bash
+python run.py
+```
 
-### Requirements
+Alternatively, you can run the package directly:
 
-- Python 3.8 or later
-- Tkinter (included with most standard Python installations)
-
-### Installation
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Kaushik-Daksh/Langton-s_ant.git
-   ```
-
-2. Navigate into the project directory:
-
-   ```bash
-   cd Langton-s_ant
-   ```
-
-3. Run the simulation:
-
-   ```bash
-   python "Langton's ant.py"
-   ```
+```bash
+python -m langtons_ant.main
+```
 
 ## Controls
 
-| Key | Action |
+| Key / Input | Action |
 |---|---|
-| `Space` | Pause / Resume |
-| `Right Arrow` | Execute one step while paused |
-| `Up Arrow` | Increase simulation speed |
-| `Down Arrow` | Decrease simulation speed |
-| `R` | Reset simulation |
+| Space | Pause / resume |
+| Right / Left | Step forward / backward (when paused; hold to repeat) |
+| Up / Down | Increase / decrease simulation speed |
+| W | Toggle wrap-around walls (restarts simulation) |
+| G | Toggle grid lines |
+| F | Toggle smooth camera following |
+| R | Reset simulation |
+| Mouse drag | Pan the view |
+| Mouse wheel | Zoom in / out |
 
-## Implementation Details
+## Features
 
-- **Grid dimensions:** 120 × 90 cells.
-- **Cell size:** 6 × 6 pixels.
-- **Initial ant position:** Centre of the grid.
-- **Initial direction:** Up.
-- **Initial cell state:** All cells are white.
-- **Initial simulation speed:** 8 steps per frame.
-- **Maximum simulation speed:** 512 steps per frame.
+- Classic Langton's Ant simulation rules.
+- Infinite grid by default.
+- Optional finite grid with wrap-around boundaries.
+- Forward and backward stepping.
+- Adjustable simulation speed.
+- Zoomable and pannable viewport.
+- Smooth camera following with position smoothing and predictive movement.
+- Modular code structure separating simulation, camera, rendering, application logic, and settings.
 
-### Technical Approach
+## Project Structure
 
-- A Python `set` stores the coordinates of black cells, avoiding the need to store every white cell.
-- A dictionary maps black-cell coordinates to their corresponding Tkinter canvas rectangle IDs.
-- The simulation updates only the cell visited during each iteration instead of redrawing the entire grid.
-- Direction changes are handled using modular arithmetic.
-- Grid boundaries use wraparound, allowing the ant to reappear on the opposite edge.
-
-## Built With
-
-- [Python](https://www.python.org/)
-- [Tkinter](https://docs.python.org/3/library/tkinter.html)
+```text
+Langtons_ant/
+├── run.py
+├── langtons_ant/
+│   ├── __init__.py
+│   ├── main.py
+│   ├── ant.py
+│   ├── camera.py
+│   ├── renderer.py
+│   ├── app.py
+│   └── settings.py
+├── requirements.txt
+└── README.txt
+```
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+See [LICENSE](LICENSE) for licensing information.
