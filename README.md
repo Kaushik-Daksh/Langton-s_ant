@@ -59,18 +59,23 @@ python -m langtons_ant.main
 ## Project Structure
 
 ```text
-Langtons_ant/
-├── run.py
+Langton-s_ant/
+├── .gitignore
 ├── langtons_ant/
 │   ├── __init__.py
-│   ├── main.py
 │   ├── ant.py
-│   ├── camera.py
-│   ├── renderer.py
 │   ├── app.py
+│   ├── camera.py
+│   ├── main.py
+│   ├── renderer.py
 │   └── settings.py
+├── legacy/
+│   ├── Langton's ant.py
+│   └── README.md
+├── LICENSE
+├── README.md
 ├── requirements.txt
-└── README.txt
+└── run.py
 ```
 
 ## License
