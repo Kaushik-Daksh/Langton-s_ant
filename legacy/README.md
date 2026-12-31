@@ -44,6 +44,7 @@ Despite these simple rules, the ant produces remarkably complex behaviour. After
 
    ```bash
    cd Langton-s_ant
+   cd legacy
    ```
 
 3. Run the simulation:
@@ -87,4 +88,4 @@ Despite these simple rules, the ant produces remarkably complex behaviour. After
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](../LICENSE) file for details.
