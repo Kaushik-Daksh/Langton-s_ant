@@ -46,9 +46,10 @@ Despite these simple rules, the ant produces remarkably complex behaviour. After
    cd Langton-s_ant
    ```
 
-3. Run the simulation:
+3. Navigate into the legacy directory and run the simulation:
 
    ```bash
+   cd legacy
    python "Langton's ant.py"
    ```
 
@@ -87,4 +88,4 @@ Despite these simple rules, the ant produces remarkably complex behaviour. After
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+This project is licensed under the MIT License. See the [LICENSE](../LICENSE) file for details.
