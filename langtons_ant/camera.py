@@ -6,9 +6,8 @@ from .settings import (
     CAMERA_SMOOTHING,
     FOLLOW_LEAD,
     INITIAL_CELL_SIZE,
-    MAX_CELL_SIZE,
-    MIN_CELL_SIZE,
     TARGET_SMOOTHING,
+    ZOOM_LEVELS,
 )
 
 
@@ -16,7 +15,8 @@ class Camera:
     def __init__(self):
         self.x = 0.5
         self.y = 0.5
-        self.cell_size = INITIAL_CELL_SIZE
+        self.zoom_index = ZOOM_LEVELS.index(INITIAL_CELL_SIZE)
+        self.cell_size = ZOOM_LEVELS[self.zoom_index]
 
         self.target_smoothing = TARGET_SMOOTHING
         self.camera_smoothing = CAMERA_SMOOTHING
@@ -72,13 +72,11 @@ class Camera:
         self.y -= dy_pixels / self.cell_size
 
     def zoom(self, wheel_y):
-        self.cell_size = max(
-            MIN_CELL_SIZE,
-            min(
-                MAX_CELL_SIZE,
-                self.cell_size + wheel_y * max(1, self.cell_size // 8),
-            ),
-        )
+        if wheel_y > 0:
+            self.zoom_index = min(self.zoom_index + 1, len(ZOOM_LEVELS) - 1)
+        elif wheel_y < 0:
+            self.zoom_index = max(self.zoom_index - 1, 0)
+        self.cell_size = ZOOM_LEVELS[self.zoom_index]
 
     def screen_origin(self, screen_size):
         width, height = screen_size
