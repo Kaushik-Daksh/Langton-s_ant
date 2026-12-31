@@ -11,9 +11,15 @@ GRID_COLOR = (200, 200, 200)
 STATUS_BACKGROUND = (255, 240, 170)
 ANT_COLOR = "red"
 
+# Discrete zoom steps, from smallest to largest cell size. Fixed steps keep
+# zooming reversible and avoid rounding drift.
+ZOOM_LEVELS = (
+    2, 3, 4, 5, 6, 8, 10, 12, 14, 16, 18, 20, 24, 28, 32, 36, 40, 44, 48,
+)
+
 INITIAL_CELL_SIZE = 12
-MIN_CELL_SIZE = 2
-MAX_CELL_SIZE = 48
+MIN_CELL_SIZE = ZOOM_LEVELS[0]
+MAX_CELL_SIZE = ZOOM_LEVELS[-1]
 
 INITIAL_SPEED = 4
 MAX_SPEED = 1024
