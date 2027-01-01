@@ -2,6 +2,10 @@
 
 A modular Python implementation of Langton's Ant using Pygame.
 
+## Demo
+
+![Langton's Ant forming its highway pattern after 12,000 steps](assets/langtons-ant-demo.gif)
+
 ## Requirements
 
 - Python 3.9+
